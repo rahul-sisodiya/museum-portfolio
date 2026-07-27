@@ -1,0 +1,172 @@
+:root {
+  --background: 34 29% 92%;
+  --foreground: 25 26% 13%;
+  --primary: 32 34% 23%;
+  --primary-foreground: 38 36% 94%;
+  --muted: 37 16% 78%;
+  --muted-foreground: 26 18% 34%;
+  --border: 32 18% 62%;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #d9d0c1;
+  color: hsl(var(--foreground));
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.museum-canvas {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 238, 203, 0.38), transparent 34%),
+    linear-gradient(180deg, #c9c0b1 0%, #9f927e 48%, #46372a 100%);
+}
+
+.museum-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(16, 10, 6, 0.5), transparent 24%, transparent 76%, rgba(16, 10, 6, 0.52)),
+    linear-gradient(180deg, rgba(255, 245, 222, 0.12), transparent 38%, rgba(17, 10, 7, 0.38));
+  mix-blend-mode: multiply;
+}
+
+.museum-shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.museum-header {
+  align-items: flex-start;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  padding: 32px;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 10;
+}
+
+.museum-kicker {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.museum-title {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7vw, 82px);
+  font-weight: 600;
+  line-height: 0.92;
+  margin: 0;
+  max-width: 760px;
+}
+
+.museum-entry {
+  align-items: center;
+  bottom: 32px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  left: 0;
+  padding: 0 20px;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  text-align: center;
+  z-index: 10;
+}
+
+.museum-entry p {
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 560px;
+}
+
+.museum-button {
+  align-items: center;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  font: 700 12px/1 var(--font-sans);
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: 0.18em;
+  pointer-events: auto;
+  text-transform: uppercase;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.museum-button:hover {
+  transform: translateY(-1px);
+}
+
+.museum-button-default {
+  background: #4d3827;
+  box-shadow: 0 24px 80px rgba(20, 14, 10, 0.26);
+  color: #f5ecdb;
+}
+
+.museum-button-ghost {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.museum-button-default:hover {
+  background: #604632;
+}
+
+.museum-button-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.museum-button-default.museum-button-default {
+  height: 48px;
+  padding: 0 24px;
+}
+
+.museum-button-icon {
+  height: 44px;
+  padding: 0;
+  width: 44px;
+}
+
+@media (max-width: 720px) {
+  .museum-header {
+    padding: 20px;
+  }
+
+  .museum-title {
+    max-width: 72vw;
+  }
+}
